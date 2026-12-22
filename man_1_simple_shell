@@ -36,4 +36,4 @@ $ echo "/bin/ls" | ./hsh
 .BR fork (2),
 .BR waitpid (2)
 .SH AUTHORS
-Haneen (Haneen727) and Tariq.
+Haneen and Tariq.
