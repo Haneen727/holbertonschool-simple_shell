@@ -28,19 +28,16 @@ int check_command(char *name, char *cmd, unsigned int line_no)
 
 /**
  * run_command - runs a command in a child process and waits for it
- * @cmd: path of the command
+ * @args: command and its arguments, NULL-terminated
  * @env: environment of the command
  *
  * Return: exit status of the command
  */
-int run_command(char *cmd, char **env)
+int run_command(char **args, char **env)
 {
-	char *args[2];
 	pid_t pid;
 	int status = 0;
 
-	args[0] = cmd;
-	args[1] = NULL;
 	pid = fork();
 	if (pid == -1)
 	{
@@ -49,8 +46,8 @@ int run_command(char *cmd, char **env)
 	}
 	if (pid == 0)
 	{
-		execve(cmd, args, env);
-		perror(cmd);
+		execve(args[0], args, env);
+		perror(args[0]);
 		_exit(126);
 	}
 	if (waitpid(pid, &status, 0) == -1)
