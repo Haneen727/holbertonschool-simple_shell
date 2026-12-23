@@ -12,7 +12,8 @@
 #define PROMPT "($) "
 #define DELIMS " \t\r\n"
 
+char **split_line(char *line);
 int check_command(char *name, char *cmd, unsigned int line_no);
-int run_command(char *cmd, char **env);
+int run_command(char **args, char **env);
 
 #endif /* SHELL_H */
