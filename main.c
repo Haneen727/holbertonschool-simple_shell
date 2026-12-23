@@ -10,7 +10,7 @@
  */
 int main(int ac, char **av, char **env)
 {
-	char *line = NULL, *cmd;
+	char *line = NULL, **args;
 	size_t size = 0;
 	unsigned int line_no = 0;
 	int status = 0, interactive = isatty(STDIN_FILENO);
@@ -26,12 +26,16 @@ int main(int ac, char **av, char **env)
 		if (getline(&line, &size, stdin) == -1)
 			break;
 		line_no++;
-		cmd = strtok(line, DELIMS);
-		if (cmd == NULL)
-			continue;
-		status = check_command(av[0], cmd, line_no);
-		if (status == 0)
-			status = run_command(cmd, env);
+		args = split_line(line);
+		if (args == NULL)
+			break;
+		if (args[0] != NULL)
+		{
+			status = check_command(av[0], args[0], line_no);
+			if (status == 0)
+				status = run_command(args, env);
+		}
+		free(args);
 	}
 	if (interactive)
 		printf("\n");
