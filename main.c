@@ -29,12 +29,14 @@ int main(int ac, char **av, char **env)
 		args = split_line(line);
 		if (args == NULL)
 			break;
-		if (args[0] != NULL)
+		if (args[0] != NULL && strcmp(args[0], "exit") == 0)
 		{
-			status = check_command(av[0], args[0], line_no);
-			if (status == 0)
-				status = run_command(args, env);
+			free(args);
+			free(line);
+			return (status);
 		}
+		if (args[0] != NULL)
+			status = execute_args(av[0], args, env, line_no);
 		free(args);
 	}
 	if (interactive)
